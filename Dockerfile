@@ -4,10 +4,10 @@ FROM node:26-bookworm-slim AS builder
 WORKDIR /app
 
 # Zainstaluj pnpm i wymagane biblioteki systemowe
-RUN apt-get update -y && apt-get install -y openssl libssl-dev && npm install -g pnpm
+RUN apt-get update -y && apt-get install -y openssl libssl-dev && npm install -g pnpm@10
 
 # Skopiuj pliki zależności
-COPY package.json pnpm-lock.yaml ./
+COPY package.json pnpm-lock.yaml pnpm-workspace.yaml .npmrc ./
 COPY prisma ./prisma/
 
 # Zainstaluj zależności i wygeneruj klienta Prisma
